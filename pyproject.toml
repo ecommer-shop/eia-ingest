@@ -2,19 +2,29 @@
 name = "eia-ingest"
 version = "0.5.0"
 description = "Sincronización incremental del catálogo Vendure (PostgreSQL, solo lectura) hacia Qdrant"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = [
     "psycopg2-binary==2.9.11",
     "python-dotenv==1.2.1",
-    "qdrant_client==1.17.0",
+    "qdrant_client==1.19.1",
     "openai>=1.0.0",
     "fastapi>=0.110.0",
     "uvicorn>=0.28.0",
+    "pypdf>=4.0.0",
+    "pyjwt>=2.8.0",
 ]
 
 [project.scripts]
 eia-sync = "eia_ingest.__main__:main"
 dev = "eia_ingest.api:run_dev"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [build-system]
 requires = ["hatchling"]
